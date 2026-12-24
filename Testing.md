@@ -1,6 +1,6 @@
 # Testing
 
-The site has browser tests written with [Playwright](https://playwright.dev/) in `e2e/site.spec.ts`.
+The site has browser tests written with [Playwright](https://playwright.dev/) in `e2e/`.
 They run against the **production build** served by `vite preview`, in Google Chrome, on two screen sizes:
 **desktop** and **mobile** (Pixel 7).
 
@@ -12,14 +12,24 @@ npx playwright test -g "certificates"   # only tests whose name matches
 
 ## What is covered
 
-- Every page loads, has the right title and heading, and the 404 page works
+- Every page loads without errors, and unknown addresses give a real 404
+- The HTML of every page in the sitemap has its own title, description and address, without running JavaScript
 - Navbar, footer links, theme toggle and back-to-top button
-- Project filters, search, details modal and share links; the "Built with" badge
+- Project filters, search, details modal, project links (old ones too); the "Built with" badge
 - Every local project screenshot listed in the data exists
 - Certificate search, platform filter, "Show all" and issue dates
 - Skills grouped by category, Home stat cards and their links
+- Résumé sections and printing; opening a note and going back
 - Contact page links and the email copy button
 - Nothing on the site is blocked by the Content-Security-Policy
+
+## Accessibility checks
+
+`e2e/accessibility.spec.ts` runs [axe](https://github.com/dequelabs/axe-core) on every page in both themes and both screen
+sizes, plus an open project and the mobile menu. It fails on problems such as text with too little contrast or buttons
+without a name, and lists the elements to fix. Automatic checks find many problems, not all of them.
+
+A new page is checked once you add its address to `PAGES` in both test files.
 
 ## In GitHub Actions
 

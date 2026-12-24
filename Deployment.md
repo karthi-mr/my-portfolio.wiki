@@ -30,7 +30,12 @@ Dependabot (`.github/dependabot.yml`) opens:
 Each one runs the same checks. Merge it when they are green. Dependabot pull requests get no preview deploy
 because they cannot read the Firebase secret.
 
+## Addresses
+
+`npm run build` writes one HTML file per page, and `firebase.json` serves them without `.html` (`cleanUrls`).
+`/` redirects to `/home`, a trailing slash is removed, and unknown addresses get `404.html` with status 404.
+
 ## Caching
 
 `firebase.json` caches built assets (`/assets/**`) for a year, since their file names change on every build,
-and images for a day. `index.html` is never cached, so visitors always get the latest version.
+and images for a day. Pages are never cached, so visitors always get the latest version.

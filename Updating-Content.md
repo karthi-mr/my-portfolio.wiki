@@ -1,6 +1,6 @@
 # Updating Content
 
-All content lives in `src/data/`. Edit a file, check it with `npm run dev`, then open a pull request.
+All content lives in `src/data/`, except notes, which are in `src/content/notes/`. Edit a file, check it with `npm run dev`, then open a pull request.
 Filters, counts, the Home page stats and the "Next" cards update automatically.
 
 ## Projects: `ProjectsData.ts`
@@ -27,7 +27,9 @@ Add an object to `projectsData`. The order in the file is the order on the page;
 - With no screenshots (`projectImageLinks: []`) the card gets a generated cover.
 - Screenshot links can be local files in `public/projects/` or GitHub file links. See [[Screenshots and Images]].
 - A tech-stack name gets its brand color from `src/utils/SkillGlow.ts`. Add new names there; unknown names use a neutral color.
-- Each project has a share link: `/projects?project=<title-in-lowercase-with-dashes>`.
+- Each project has its own address, made from the part of its title before " – ": "Trackly – Project Management App" is at
+  `/projects/trackly`. Renaming a project changes its link.
+- Run `npm run og-images` after adding a project and commit its link-preview image ([[Screenshots and Images]]).
 
 ## Certificates: `CertificatesData.ts`
 
@@ -67,6 +69,34 @@ Dated certificates are listed newest first. Platform colors are in `src/utils/Ce
 },
 ```
 
+## Education: `EducationData.ts`
+
+Degree, school, period, major and marks, shown on the About and Résumé pages.
+
+## Notes: `src/content/notes/`
+
+Add a Markdown file. Its name is its address: `my-first-note.md` becomes `/notes/my-first-note`. Each file starts with:
+
+```
+---
+title: My first note
+date: 2026-12-24
+description: One or two sentences for the list, Google and link previews.
+tags: Python, NLP
+draft: true
+---
+```
+
+- `tags` and `draft` are optional. Drafts show up with `npm run dev` only and are never published; remove the line to publish.
+- The build stops if the title, date or description is missing.
+- Run `npm run og-images` for the note's link-preview image.
+
+## Résumé
+
+`/resume` fills itself from the experience, skills, projects, certificates and education data. It lists the featured projects
+and the newest certificates. Only the headline, summary and number of certificates are in `ResumeData.ts`.
+While a company name is `'XXX'`, the résumé leaves it out.
+
 ## Contact details and navigation
 
 - `ContactData.ts`: email, phone, WhatsApp, GitHub, LinkedIn and résumé links used across the site.
@@ -74,4 +104,4 @@ Dated certificates are listed newest first. Platform colors are in `src/utils/Ce
 
 ## SEO
 
-When you add a page, also add its title in `src/utils/RouteMeta.tsx` and its URL in `public/sitemap.xml`.
+When you add a page, add its title and description in `src/utils/PageMeta.ts`. The sitemap is made by the build.

@@ -3,7 +3,7 @@
 ## Requirements
 
 - **Node.js 22** (the version GitHub Actions uses)
-- **Google Chrome**, only for the browser tests and the screenshot script
+- **Google Chrome**, only for the browser tests and the image scripts
 
 ## Run the site
 
@@ -19,10 +19,11 @@ Vite prints a local URL (usually http://localhost:5173). Changes show up in the 
 | Command | What it does |
 | --- | --- |
 | `npm run dev` | Development server with hot reload |
-| `npm run build` | Type-check, then build the production site into `dist/` |
-| `npm run preview` | Serve the production build (with the same security headers as Firebase) |
+| `npm run build` | Type-check, then build the production site into `dist/`, with one HTML file per page |
+| `npm run preview` | Serve the production build (with the same security headers, redirects and 404s as Firebase) |
 | `npm run lint` | ESLint |
 | `npm run test:e2e` | Build, then run the browser tests ([[Testing]]) |
+| `npm run og-images` | Build, then remake the link-preview images ([[Screenshots and Images]]) |
 | `npm run screenshots` | Build, then retake the README screenshots and the portfolio's own project images ([[Screenshots and Images]]) |
 
 ## Contact form
