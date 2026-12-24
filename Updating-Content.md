@@ -25,6 +25,8 @@ Add an object to `projectsData`. The order in the file is the order on the page;
 ```
 
 - With no screenshots (`projectImageLinks: []`) the card gets a generated cover.
+- `coverImage: "/projects/….webp"` (optional) replaces the first screenshot on the card and in link previews, for when
+  that is hard to read at a small size.
 - Screenshot links can be local files in `public/projects/` or GitHub file links. See [[Screenshots and Images]].
 - A tech-stack name gets its brand color from `src/utils/SkillGlow.ts`. Add new names there; unknown names use a neutral color.
 - Each project has its own address, made from the part of its title before " – ": "Trackly – Project Management App" is at
@@ -41,6 +43,8 @@ Add an object to `projectsData`. The order in the file is the order on the page;
   issued: '2025-07-23',              // optional: 'YYYY-MM' or 'YYYY-MM-DD', shows "Issued Jul 2025"
 },
 ```
+
+Add `highlight: true` to a key certificate: it is shown first on the page and listed on the résumé (8 fill the grid).
 
 Dated certificates are listed newest first. Platform colors are in `src/utils/CertificatesGlow.ts`.
 
@@ -94,8 +98,7 @@ draft: true
 ## Résumé
 
 `/resume` fills itself from the experience, skills, projects, certificates and education data. It lists the featured projects
-and the newest certificates. Only the headline, summary and number of certificates are in `ResumeData.ts`.
-While a company name is `'XXX'`, the résumé leaves it out.
+and the key certificates. Only the headline and summary are in `ResumeData.ts`.
 
 ## Contact details and navigation
 
