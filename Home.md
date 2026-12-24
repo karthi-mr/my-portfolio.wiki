@@ -12,16 +12,16 @@ Every merge to `main` is linted, built, tested in a real browser and deployed by
 
 | Page | URL | What it shows |
 | --- | --- | --- |
-| Home | `/home` | Intro, stat cards, featured projects |
+| Home | `/home` | Animated career dots, short intro, three large project cards, skills, certificates |
 | About Me | `/about` | Background, why hire me, education |
 | Projects | `/projects` | Project cards with screenshots, filters, search and a details modal |
 | One project | `/projects/trackly` | The Projects page with that project open; every project has its own link |
-| Experience | `/experience` | Timeline of roles |
+| Experience | `/experience` | Jobs and career breaks, newest first |
 | Skills | `/skills` | Skills grouped by category |
-| Achievements & Certifications | `/certificates` | Certificates with search, platform filter and issue dates |
+| Certificates | `/certificates` | Certificates with search, platform filter and issue dates |
 | Notes | `/notes` | Short write-ups; each note has its own page, `/notes/<name>` |
 | Résumé | `/resume` | Résumé built from the site's data, made for printing or saving as PDF |
-| Contact Me | `/contact` | Contact form (EmailJS) and direct links |
+| Contact | `/contact` | Contact form (EmailJS) and direct links |
 | Page not found | any other URL | 404 page with links to every page |
 
 ## Wiki contents
@@ -30,7 +30,7 @@ Every merge to `main` is linted, built, tested in a real browser and deployed by
 - [[Project Structure]]: where everything lives
 - [[Updating Content]]: add projects, certificates, skills, experience and notes
 - [[Screenshots and Images]]: project screenshots, link-preview images and the README images
-- [[Theming]]: light and dark mode
+- [[Theming]]: page colors, light and dark mode, animations
 - [[Testing]]: browser tests with Playwright and accessibility checks
 - [[Deployment]]: GitHub Actions, Firebase Hosting and dependency updates
 - [[Security Headers]]: the Content-Security-Policy and how to change it

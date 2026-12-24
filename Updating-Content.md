@@ -1,7 +1,7 @@
 # Updating Content
 
 All content lives in `src/data/`, except notes, which are in `src/content/notes/`. Edit a file, check it with `npm run dev`, then open a pull request.
-Filters, counts, the Home page stats and the "Next" cards update automatically.
+Filters, counts and the dots on Home update automatically.
 
 ## Projects: `ProjectsData.ts`
 
@@ -11,7 +11,7 @@ Add an object to `projectsData`. The order in the file is the order on the page;
 {
   projectTitle: "Trackly – Project Management App",
   category: "Full Stack",            // optional: badge + filter ('Full Stack', 'Backend', 'Frontend', 'AI/ML', 'Data Science' or any text)
-  featured: true,                    // optional: listed first, "Featured" badge, shown on Home (max 3)
+  featured: true,                    // optional: listed first, "Featured" badge, listed on the résumé
   builtWith: "Claude Code",          // optional: "Built with Claude Code" badge
   projectDescription: `One paragraph about the project.`,
   projectGitHubLink: "https://github.com/karthi-mr/project-management-app",
@@ -24,6 +24,7 @@ Add an object to `projectsData`. The order in the file is the order on the page;
 },
 ```
 
+- The three large cards on Home are the `SHOWCASE` list in `src/pages/Home.tsx`.
 - With no screenshots (`projectImageLinks: []`) the card gets a generated cover.
 - `coverImage: "/projects/….webp"` (optional) replaces the first screenshot on the card and in link previews, for when
   that is hard to read at a small size.
@@ -69,9 +70,13 @@ Dated certificates are listed newest first. Platform colors are in `src/utils/Ce
   location: 'Chennai, India',                          // optional
   current: true,                                       // optional: "Current" badge (list order = file order, so put it first)
   stints: [{ label: 'Full Time', period: 'Jun 2024 - Oct 2025' }], // optional: separate periods at one company
+  dotsLabel: { name: 'Company', detail: 'Data scientist' }, // optional: shorter text next to the dots on Home
   keyPoints: ['What you did, one point per line.'],
 },
 ```
+
+The order in the file is the order on the page, newest first. A career break is an entry with `isBreak: true`, an empty
+`position` and one sentence in `keyPoints`; it is shown smaller, without a color. Every entry gets one dot per day on Home.
 
 ## Education: `EducationData.ts`
 
@@ -86,7 +91,7 @@ Add a Markdown file. Its name is its address: `my-first-note.md` becomes `/notes
 title: My first note
 date: 2026-12-24
 description: One or two sentences for the list, Google and link previews.
-tags: Python, NLP
+tags: Python, SQL
 draft: true
 ---
 ```
@@ -103,7 +108,7 @@ and the key certificates. Only the headline and summary are in `ResumeData.ts`.
 ## Contact details and navigation
 
 - `ContactData.ts`: email, phone, WhatsApp, GitHub, LinkedIn and résumé links used across the site.
-- `NavItems.ts`: the navbar order and the one-line teaser on each page's "Next" card.
+- `NavItems.ts`: the menu order, each page's color ([[Theming]]) and the one-line teaser on its "Next" card.
 
 ## SEO
 

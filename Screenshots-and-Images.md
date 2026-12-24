@@ -29,7 +29,7 @@ npm run og-images
 ```
 
 Run it after adding a project or note, or after changing a title or first screenshot, and commit the images.
-Without its own image, a page uses `public/og-image.jpg`, and the build prints a reminder.
+All other pages use `public/og-image.jpg`, which the same command makes. If a project or note has no image yet, the build prints a reminder.
 
 ## The portfolio's own screenshots
 

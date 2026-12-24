@@ -18,7 +18,10 @@ npx playwright test -g "certificates"   # only tests whose name matches
 - Project filters, search, details modal, project links (old ones too); the "Built with" badge
 - Every local project screenshot listed in the data exists
 - Certificate search, platform filter, "Show all" and issue dates
-- Skills grouped by category, Home stat cards and their links
+- Skills grouped by category
+- Home: the dots move through their three scenes, labels never overlap, skill areas highlight, project cards
+- The page animation, and that it is skipped with reduced motion
+- Career breaks on the Experience page and the résumé
 - Résumé sections and printing; opening a note and going back
 - Contact page links and the email copy button
 - Nothing on the site is blocked by the Content-Security-Policy

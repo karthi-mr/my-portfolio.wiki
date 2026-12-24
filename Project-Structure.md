@@ -5,13 +5,13 @@ src/
   App.tsx            routes; every page is loaded only when first opened
   main.tsx           entry point in the browser
   entry-server.tsx   entry point for the build, which turns each page into HTML
-  index.css          Tailwind setup, color tokens for light and dark, shared styles (glass cards, gradients)
+  index.css          Tailwind setup, color tokens for light and dark, shared styles, animations
   data/              all the content (see Updating Content)
   content/notes/     notes, one Markdown file each
   pages/             one file per page, plus Layout, Navbar and Footer
-  components/        cards, modal, filters, stat counters and other building blocks
+  components/        cards, modal, filters, the dots section on Home (`CareerStage.tsx`) and other building blocks
   hooks/             small React hooks (copy to clipboard, `useHydrated`)
-  utils/             theme, page titles, brand colors, image helpers, dates
+  utils/             theme, page titles, colors, animations, image helpers, dates
 public/
   projects/          project screenshots served by the site (WebP)
   og/                link-preview image of each project and note
@@ -40,6 +40,10 @@ index.html           meta tags, structured data, inline theme script (avoids a f
 | `PageMeta.ts` | Title, description and link-preview image of every page |
 | `RouteMeta.tsx` | Updates the browser-tab title and canonical URL when the visitor changes page |
 | `useTheme.ts` | Light / dark / system theme ([[Theming]]) |
+| `palette.ts` | The bright card colors ([[Theming]]) |
+| `careerDots.ts` | Draws and moves the dots on Home |
+| `careerDays.ts` | Number of days in a period such as "Jun 2024 - Feb 2026" |
+| `usePageTransition.ts` | Slides the next page in when the visitor changes page |
 | `SkillGlow.ts` | Brand color for each skill or technology chip |
 | `CertificatesGlow.ts` | Brand color for each certificate platform |
 | `ImageUtils.ts` | Thumbnails via wsrv.nl for external images, fallback to the original |
@@ -54,5 +58,5 @@ In the browser, React takes over that HTML. Two things to know:
 
 - **The first render must be the same for every visitor.** For anything that depends on the visitor (saved theme, today's
   date, …) use `useHydrated()` from `src/hooks/`.
-- **A new page** needs a route in `src/App.tsx` and its title and description in `src/utils/PageMeta.ts`. The sitemap
+- **A new page** needs a route and an entry in `PAGES` in `src/App.tsx`, a color in `src/data/NavItems.ts`, and its title and description in `src/utils/PageMeta.ts`. The sitemap
   is made from that list.
