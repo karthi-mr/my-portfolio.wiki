@@ -10,7 +10,8 @@ The bright colors (sun, mint, coral, lilac, pink, sky) are defined at the top of
   tags. Change the order of `CARD_COLORS` there to change which card gets which color.
 - The accessibility tests fail if text on a color is too hard to read ([[Testing]]).
 
-The fonts are Funnel Display (titles) and Funnel Sans (text), both bundled with the site.
+The fonts are Funnel Display (titles) and Funnel Sans (text), both bundled with the site. The build preloads them; if you change a
+font, update the names in `preloadFonts` in `vite.config.ts` (the build stops if it can't find them).
 
 ## Light and dark
 
@@ -34,6 +35,8 @@ For a one-off light-theme style, use the `light:` variant, for example `text-whi
 | Animation | Where |
 | --- | --- |
 | Dots on Home, one per day of the career | `src/utils/careerDots.ts`, text in `src/components/CareerStage.tsx` |
+| Pointing at or tapping a dot shows its date and job (name and career scenes only) | `careerDots.ts`, `dayOf` in `src/utils/careerDays.ts`, `.dot-tip` in `src/index.css` |
+| Project cards play a clip | `src/hooks/useHoverClip.tsx` |
 | The next page slides in over the old one | `src/utils/usePageTransition.ts`, `.page-slide` in `src/index.css` |
 | The new theme spreads out from the button | `src/components/ThemeToggle.tsx`, `.theme-wipe` in `src/index.css` |
 

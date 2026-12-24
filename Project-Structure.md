@@ -22,6 +22,7 @@ screenshots/         README images (PNG)
 scripts/
   prerender.mjs      last build step: one HTML file per page, 404.html and sitemap.xml
   og-images.mjs      makes the link-preview images
+  thumbs.mjs         makes the small screenshots shown under a project gallery
   screenshots.mjs    retakes README screenshots and the portfolio project images
 e2e/
   site.spec.ts       Playwright browser tests

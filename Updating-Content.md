@@ -16,6 +16,8 @@ Add an object to `projectsData`. The order in the file is the order on the page;
   projectDescription: `One paragraph about the project.`,
   projectGitHubLink: "https://github.com/karthi-mr/project-management-app",
   demoUrl: "https://example.web.app/", // optional: "Live demo" button
+  coverImage: "/projects/example-cover.svg", // optional: picture on the card and in the link preview
+  clip: "/projects/trackly-clip.mp4", // optional: short silent clip of the app
   projectImageLinks: [
     { imageTitle: "Dashboard", projectImageLink: "/projects/trackly-dashboard.webp" },
   ],
@@ -25,14 +27,15 @@ Add an object to `projectsData`. The order in the file is the order on the page;
 ```
 
 - The three large cards on Home are the `SHOWCASE` list in `src/pages/Home.tsx`.
-- With no screenshots (`projectImageLinks: []`) the card gets a generated cover.
-- `coverImage: "/projects/….webp"` (optional) replaces the first screenshot on the card and in link previews, for when
-  that is hard to read at a small size.
+- `coverImage` is used instead of the first screenshot. Use it for a drawing when a project has no screenshots, or when the
+  first one is hard to read at a small size. With no screenshots and no `coverImage`, the card gets a generated cover.
+- `clip` plays while a mouse points at the card, and from the **Play clip** button in the project's details (also on phones).
+  That button needs at least one screenshot. How to make covers and clips: [[Screenshots and Images]].
 - Screenshot links can be local files in `public/projects/` or GitHub file links. See [[Screenshots and Images]].
 - A tech-stack name gets its brand color from `src/utils/SkillGlow.ts`. Add new names there; unknown names use a neutral color.
 - Each project has its own address, made from the part of its title before " – ": "Trackly – Project Management App" is at
   `/projects/trackly`. Renaming a project changes its link.
-- Run `npm run og-images` after adding a project and commit its link-preview image ([[Screenshots and Images]]).
+- Run `npm run og-images` after adding a project or a local screenshot, and commit the images it makes ([[Screenshots and Images]]).
 
 ## Certificates: `CertificatesData.ts`
 
@@ -76,7 +79,8 @@ Dated certificates are listed newest first. Platform colors are in `src/utils/Ce
 ```
 
 The order in the file is the order on the page, newest first. A career break is an entry with `isBreak: true`, an empty
-`position` and one sentence in `keyPoints`; it is shown smaller, without a color. Every entry gets one dot per day on Home.
+`position` and one sentence in `keyPoints`; it is shown smaller, without a color. Every entry gets one dot per day on Home,
+and pointing at (or tapping) a dot shows its date and the company name.
 
 ## Education: `EducationData.ts`
 

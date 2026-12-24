@@ -16,9 +16,10 @@ npx playwright test -g "certificates"   # only tests whose name matches
 - The HTML of every page in the sitemap has its own title, description and address, without running JavaScript
 - Navbar, footer links, theme toggle and back-to-top button
 - Project filters, search, details modal, project links (old ones too); the "Built with" badge
-- Every local project screenshot listed in the data exists
+- Every local project screenshot, thumbnail, cover and clip listed in the data exists
 - Certificate search, platform filter, "Show all" and issue dates
 - Skills grouped by category
+- Dots show their date and job, project clips play and stop, and opening a project doesn't download every screenshot
 - Home: the dots move through their three scenes, labels never overlap, skill areas highlight, project cards
 - The page animation, and that it is skipped with reduced motion
 - Career breaks on the Experience page and the résumé
