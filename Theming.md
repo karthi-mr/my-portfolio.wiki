@@ -35,7 +35,7 @@ For a one-off light-theme style, use the `light:` variant, for example `text-whi
 | Animation | Where |
 | --- | --- |
 | Dots on Home, one per day of the career | `src/utils/careerDots.ts`, text in `src/components/CareerStage.tsx` |
-| Pointing at or tapping a dot shows its date and job (name and career scenes only) | `careerDots.ts`, `dayOf` in `src/utils/careerDays.ts`, `.dot-tip` in `src/index.css` |
+| Pointing at or tapping a dot shows its date and job (only in the career view, not on the name) | `careerDots.ts`, `dayOf` in `src/utils/careerDays.ts`, `.dot-tip` in `src/index.css` |
 | Project cards play a clip | `src/hooks/useHoverClip.tsx` |
 | The next page slides in over the old one | `src/utils/usePageTransition.ts`, `.page-slide` in `src/index.css` |
 | The new theme spreads out from the button | `src/components/ThemeToggle.tsx`, `.theme-wipe` in `src/index.css` |

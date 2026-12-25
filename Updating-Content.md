@@ -80,7 +80,7 @@ Dated certificates are listed newest first. Platform colors are in `src/utils/Ce
 
 The order in the file is the order on the page, newest first. A career break is an entry with `isBreak: true`, an empty
 `position` and one sentence in `keyPoints`; it is shown smaller, without a color. Every entry gets one dot per day on Home,
-and pointing at (or tapping) a dot shows its date and the company name.
+and in the career view, pointing at (or tapping) a dot shows its date and the company name.
 
 ## Education: `EducationData.ts`
 
